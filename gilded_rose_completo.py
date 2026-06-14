@@ -78,5 +78,27 @@ if __name__ == "__main__":
         print(f"  {item}")
     rose.atualizar_qualidade()
     print("\nDia 1:")
-    for item in rose.itens:
-        print(f"  {item}")
+#for item in rose.itens:
+        #print(f"  {item}")
+
+'''
+Dia 0:
+  Espada normal, 10, 20
+  Aged Brie, 2, 0
+  Espada vencida, 0, 7
+  Sulfuras, 0, 80
+  Sulfuras vencido, -1, 80
+  Backstage passes, 15, 20
+  Backstage passes, 10, 49
+  Backstage passes, 5, 49
+
+Dia 1:
+  Espada normal, 9, 19
+  Aged Brie, 1, 1
+  Espada vencida, -1, 5
+  Sulfuras, 0, 80
+  Sulfuras vencido, -2, 78
+  Backstage passes, 14, 21
+  Backstage passes, 9, 50
+  Backstage passes, 4, 50
+  '''
