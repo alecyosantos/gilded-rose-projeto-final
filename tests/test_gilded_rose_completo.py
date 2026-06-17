@@ -24,3 +24,15 @@ def test_aged_bried_que_apos_o_vencimento_aumenta_a_qualidade_em_dobro():
 
     #ASSERT
     assert itens[0].qualidade == 12
+
+def test_sulfuras_que_nunca_diminui_validade_ou_quantidade():
+    #ARRANGE
+    itens = [Item("Sulfuras", validade=10, qualidade=80)]
+
+    #ACT
+    classe_GildedRose = GildedRose(itens)
+    classe_GildedRose.atualizar_qualidade()
+
+    #ASSERT
+    assert itens[0].validade == 10
+    assert itens[0].qualidade == 80
