@@ -72,3 +72,15 @@ def test_backstage_passes_que_quando_entre_5_e_0_dias_aumenta_tres_qualidade_por
     #ASSERT
     assert itens[0].validade == 2
     assert itens[0].qualidade == 23
+
+def test_backstage_passes_que_apos_o_fim_da_validade_zera_a_qualidade():
+    #ARRANGE
+    itens = [Item("Backstage passes", validade=-1, qualidade=20)]
+
+    #ACT
+    classe_GildedRose = GildedRose(itens)
+    classe_GildedRose.atualizar_qualidade()
+
+    #ASSERT
+    assert itens[0].validade == -2
+    assert itens[0].qualidade == 0
