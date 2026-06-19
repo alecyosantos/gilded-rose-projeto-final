@@ -96,3 +96,15 @@ def test_a_qualidade_de_um_item_nunca_e_negativa():
     #ASSERT
     assert itens[0].validade == 4
     assert itens[0].qualidade == 0
+
+def test_a_qualidade_de_um_item_nunca_e_maior_que_50():
+    #ARRANGE
+    itens = [Item("Aged Brie", validade=-1, qualidade=50)]
+
+    #ACT
+    classe_GildedRose = GildedRose(itens)
+    classe_GildedRose.atualizar_qualidade()
+
+    #ASSERT
+    assert itens[0].validade == -2
+    assert itens[0].qualidade == 50
