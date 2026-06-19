@@ -84,3 +84,15 @@ def test_backstage_passes_que_apos_o_fim_da_validade_zera_a_qualidade():
     #ASSERT
     assert itens[0].validade == -2
     assert itens[0].qualidade == 0
+
+def test_a_qualidade_de_um_item_nunca_e_negativa():
+    #ARRANGE
+    itens = [Item("Espada normal", validade=5, qualidade=0)]
+
+    #ACT
+    classe_GildedRose = GildedRose(itens)
+    classe_GildedRose.atualizar_qualidade()
+
+    #ASSERT
+    assert itens[0].validade == 4
+    assert itens[0].qualidade == 0
