@@ -35,6 +35,12 @@ class GildedRose:
             return
         item.validade = item.validade - 1
 
+    def atualizar_qualidade_do_backstage_passes(self, item):
+        if item.validade < 11 and item.qualidade < 50:
+            item.qualidade = item.qualidade + 1
+        if item.validade < 6 and item.qualidade < 50:
+            item.qualidade = item.qualidade + 1
+            
     def atualizar_qualidade(self):
         for item in self.itens:
             if item.nome != "Aged Brie" and item.nome != "Backstage passes":
@@ -46,10 +52,7 @@ class GildedRose:
                 if item.qualidade < 50:
                     item.qualidade = item.qualidade + 1
                     if item.nome == "Backstage passes": #######################################EXCEÇÃO
-                        if item.validade < 11 and item.qualidade < 50:
-                            item.qualidade = item.qualidade + 1
-                        if item.validade < 6 and item.qualidade < 50:
-                            item.qualidade = item.qualidade + 1
+                        self.atualizar_qualidade_do_backstage_passes(item)
             self.atualizar_validade(item)               # ATUALIZA A VALIDADE DOS ITENS
             if item.validade < 0:
                 if item.nome != "Aged Brie":
