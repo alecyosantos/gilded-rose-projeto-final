@@ -120,3 +120,15 @@ def test_a_qualidade_do_item_conjurado_degrada_em_dobro_antes_do_vencimento():
     #ASSERT
     assert itens[0].validade == 9
     assert itens[0].qualidade == 3
+
+def test_a_qualidade_do_item_conjurado_degrada_quatro_vezes_apos_o_vencimento():
+    #ARRANGE
+    itens = [Item("Conjurado", validade=-1, qualidade=9)]
+
+    #ACT
+    classe_GildedRose = GildedRose(itens)
+    classe_GildedRose.atualizar_qualidade()
+
+    #ASSERT
+    assert itens[0].validade == -2
+    assert itens[0].qualidade == 5
