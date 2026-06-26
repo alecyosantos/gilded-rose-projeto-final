@@ -42,17 +42,16 @@ class GildedRose:
             item.qualidade += 1
 
     def atualizar_validades_negativas(self, item):
-        if item.nome != "Aged Brie":
-            if item.nome != "Backstage passes":
-                if item.qualidade > 0:
-                    if item.nome != "Sulfuras": #######################################EXCEÇÃO
-                        item.qualidade -= 1
-            else:
-                item.qualidade = 0
-        else:
+        if item.nome == "Aged Brie":
             if item.qualidade < 50:
                 item.qualidade += 1
-
+        else:
+            if item.nome == "Backstage passes":
+                item.qualidade = 0
+            else:
+                if item.qualidade > 0 and item.nome != "Sulfuras":
+                    item.qualidade -= 1
+        
     def atualizar_qualidade(self):
         for item in self.itens:
             if item.nome != "Aged Brie" and item.nome != "Backstage passes":
@@ -61,9 +60,9 @@ class GildedRose:
             else:
                 if item.qualidade < 50:
                     item.qualidade += 1
-                    if item.nome == "Backstage passes": #######################################EXCEÇÃO
+                    if item.nome == "Backstage passes": 
                         self.atualizar_qualidade_do_backstage_passes(item)
-            self.atualizar_validade(item)               # ATUALIZA A VALIDADE DOS ITENS
+            self.atualizar_validade(item)               
             if item.validade < 0:
                 self.atualizar_validades_negativas(item) 
 
