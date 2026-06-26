@@ -108,3 +108,15 @@ def test_a_qualidade_de_um_item_nunca_e_maior_que_50():
     #ASSERT
     assert itens[0].validade == -2
     assert itens[0].qualidade == 50
+
+def test_a_qualidade_do_item_conjurado_degrada_em_dobro_antes_do_vencimento():
+    #ARRANGE
+    itens = [Item("Conjurado", validade=10, qualidade=5)]
+
+    #ACT
+    classe_GildedRose = GildedRose(itens)
+    classe_GildedRose.atualizar_qualidade()
+
+    #ASSERT
+    assert itens[0].validade == 9
+    assert itens[0].qualidade == 3
