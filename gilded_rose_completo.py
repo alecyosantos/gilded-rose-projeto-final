@@ -48,6 +48,11 @@ class GildedRose:
         else:
             if item.nome == "Backstage passes":
                 item.qualidade = 0
+            elif item.nome == "Conjurado":
+                if item.qualidade < 2:
+                    item.qualidade = 0
+                else:
+                    item.qualidade -= 2
             else:
                 if item.qualidade > 0 and item.nome != "Sulfuras":
                     item.qualidade -= 1
@@ -57,6 +62,8 @@ class GildedRose:
             if item.nome != "Aged Brie" and item.nome != "Backstage passes":
                 if item.qualidade > 0 and item.nome != "Sulfuras":
                     item.qualidade -= 1
+                    if item.nome == "Conjurado" and item.qualidade > 0:
+                        item.qualidade -= 1
             else:
                 if item.qualidade < 50:
                     item.qualidade += 1
@@ -77,6 +84,7 @@ if __name__ == "__main__":
         Item("Backstage passes", validade=15, qualidade=20),
         Item("Backstage passes", validade=10, qualidade=49),
         Item("Backstage passes", validade=5, qualidade=49),
+        Item("Conjurado", validade=10, qualidade=10)
     ]
     rose = GildedRose(itens)
     print("Dia 0:")
