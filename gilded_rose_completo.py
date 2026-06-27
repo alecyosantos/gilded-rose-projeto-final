@@ -58,6 +58,14 @@ class GildedRose:
             item.qualidade += 1
 
     def atualizar_qualidades_dos_itens_com_validade_vencida(self, item):
+        """Atualiza a qualidade dos itens vencidos (validade < 0)".
+
+        Args: 
+            item: Recebe os atributos dos itens que possui validade < 0: nome, validade e qualidade (nessa ordem).
+
+        Return: 
+            a depender do nome do item, ele recebe um tratamento diferente após vencido. Por exemplo, o item "Aged Brie" ganha +1 de qualidade após vencido.
+        """
         if item.nome == "Aged Brie":
             if item.qualidade < 50:
                 item.qualidade += 1
