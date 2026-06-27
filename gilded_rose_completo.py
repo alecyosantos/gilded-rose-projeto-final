@@ -116,7 +116,7 @@ if __name__ == "__main__":
         Item("Backstage passes", validade=15, qualidade=20),
         Item("Backstage passes", validade=10, qualidade=49),
         Item("Backstage passes", validade=5, qualidade=49),
-        Item("Conjurado", validade=10, qualidade=-10)
+        Item("Conjurado", validade=-1, qualidade=-1)
     ]
     rose = GildedRose(itens)
     print("Dia 0:")

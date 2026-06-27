@@ -1,5 +1,10 @@
 # Decisões
-
+As decisões tiveram como objetivo: 
+- Reduzir aninhamento;
+- Refatorar o código, diminuir as responsabilidades das funções;
+- Realizar testes;
+- Adicionar um novo item;
+- Manter o código e os testes funcionando mesmo após a adição do item.
 ## Refatoração:
 ### Função "atualizar_validade"
 <p style="text-align: justify;">Foi criada a função de "atualizar_validade" com o objetivo de reduzir o aninhamento e desvincular da função "atualizar_qualidade" que passou tão somente a ter a função de atualizar a qualidade dos itens. Essa função é chamada dentro da função "atualizar_qualidade". Continua atualizando a validade de todos os itens, exceto "Sulfuras" conforme regras de negócio.</p>
@@ -42,7 +47,6 @@ def atualizar_qualidades_dos_itens_com_validade_vencida(self, item):
             if item.qualidade > 0 and item.nome != "Sulfuras":
                 item.qualidade -= 1
 ```
-## Testes:
 
 ## Item "Conjurado":
 ### Degradação duas vezes mais rápida
@@ -78,3 +82,7 @@ def atualizar_qualidades_dos_itens_com_validade_vencida(self, item):
                 item.qualidade = 0 # ← linha adicionada
             else: # ← linha adicionada 
                 item.qualidade -= 2 # ← linha adicionada
+```
+## Sugestões de melhorias
+- Criar exceção para entrada de valores diferentes de números inteiros na validade e qualidade;
+- Tratar o item "Sulfura" para não receber valores negativos, pois, se NUNCA diminui a qualidade ou validade, não pode ser negativo.
