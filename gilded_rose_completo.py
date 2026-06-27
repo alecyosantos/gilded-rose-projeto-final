@@ -57,7 +57,7 @@ class GildedRose:
         if item.validade < 6 and item.qualidade < 50:
             item.qualidade += 1
 
-    def atualizar_validades_negativas(self, item):
+    def atualizar_qualidades_dos_itens_com_validade_vencida(self, item):
         if item.nome == "Aged Brie":
             if item.qualidade < 50:
                 item.qualidade += 1
@@ -87,7 +87,7 @@ class GildedRose:
                         self.atualizar_qualidade_do_backstage_passes(item)
             self.atualizar_validade(item)               
             if item.validade < 0:
-                self.atualizar_validades_negativas(item) 
+                self.atualizar_qualidades_dos_itens_com_validade_vencida(item) 
 
 
 if __name__ == "__main__":
