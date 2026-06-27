@@ -44,6 +44,14 @@ class GildedRose:
         item.validade -= 1
 
     def atualizar_qualidade_do_backstage_passes(self, item):
+        """Atualiza a qualidade do item 'Backstage Passes', nos casos em que possui validade entre 10 e 6 dias e entre 5 e 0 dias".
+
+        Args: 
+            item: Recebe os atributos do item 'Backstage Passes': validade e qualidade (nessa ordem).
+
+        Return: 
+            se o item tiver 10 a 6 dias: ganha 2 de qualidade por dia. Se possuir 5 a 0 dias: ganha 3 de qualidade por dia.
+        """
         if item.validade < 11 and item.qualidade < 50:
             item.qualidade += 1
         if item.validade < 6 and item.qualidade < 50:
