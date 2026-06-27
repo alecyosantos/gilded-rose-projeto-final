@@ -31,6 +31,14 @@ class GildedRose:
         self.itens = itens
 
     def atualizar_validade(self, item):
+        """Atualiza a validade de todos os itens, exceto o item "Sulfuras".
+
+        Args: 
+            item: Uma lista de itens que tem como atributos: nome, validade e qualidade (nessa ordem).
+
+        Return: 
+            retorna a validade do item atual - 1.
+        """
         if item.nome == "Sulfuras":
             return
         item.validade -= 1
