@@ -82,6 +82,14 @@ class GildedRose:
                     item.qualidade -= 1
         
     def atualizar_qualidade(self):
+        """Atualiza a qualidade de todos os itens diariamente".
+
+        Args: 
+            item: Recebe os atributos de todos os itens de determinada lista: nome, validade e qualidade (nessa ordem).
+
+        Return: 
+            cada um desses item recebe tratamento que, conforme regra de negócios, alteram sua qualidade. Em regra geral, eles irão diminuir uma qualidade por dia.
+        """
         for item in self.itens:
             if item.nome != "Aged Brie" and item.nome != "Backstage passes":
                 if item.qualidade > 0 and item.nome != "Sulfuras":
